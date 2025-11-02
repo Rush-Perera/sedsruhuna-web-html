@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEDS Ruhuna - Exploring the Cosmos</title>
+    <meta name="description" content="SEDS Ruhuna is the leading student chapter at the University of Ruhuna dedicated to space science, engineering, and outreach.">
+    <meta name="keywords" content="SEDS Ruhuna, Space, University of Ruhuna, Astronomy, Engineering, Student Society, Sri Lanka, Space Science, Outreach, Projects, Workshops">
+    <meta name="author" content="SEDS Ruhuna">
+    <link rel="icon" href="images/dark bg.png" type="image/png">
+    <link rel="preload" as="image" href="images/slider/bh.avif">
+    <link rel="preload" as="image" href="images/slider/mars.jpg">
+    <link rel="preload" as="image" href="images/slider/starship.avif">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="twinkling" aria-hidden="true"></div>
+    <canvas id="cosmicCanvas" class="cosmic-canvas" aria-hidden="true"></canvas>
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="blobs" aria-hidden="true"></div>
+
+    <nav class="glass" style="padding-top:2px;padding-bottom:2px;min-height:unset;">
+        <div class="logo" style="display:flex;align-items:center;gap:10px;">
+            <img src="images/dark bg.png" alt="SEDS Ruhuna Logo" style="height:60px;width:auto;display:inline-block;border-radius:8px;box-shadow:0 2px 8px 0 rgba(0,0,0,0.10);">
+        </div>
+        <button class="menu-toggle" aria-label="Open menu" aria-controls="mobile-drawer" aria-expanded="false" style="margin-top:0;margin-bottom:0;">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="desktop-nav" style="margin-top:0;margin-bottom:0;">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#blog">Articles</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="scrim" data-close-drawer aria-hidden="true"></div>
+    <aside id="mobile-drawer" class="mobile-drawer glass" hidden role="dialog" aria-modal="true" aria-label="Navigation Menu">
+        <div class="drawer-header">
+            <div class="logo" style="display:flex;align-items:center;gap:10px;">
+                <img src="images/dark bg.png" alt="SEDS Ruhuna Logo" style="height:32px;width:auto;display:inline-block;border-radius:7px;box-shadow:0 2px 8px 0 rgba(0,0,0,0.10);">
+            </div>
+            <button class="menu-close" aria-label="Close menu" data-close-drawer>&times;</button>
+        </div>
+        <ul class="drawer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#blog">Articles</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </aside>
+
+    <section id="home" class="hero">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="slide active" data-detail="Welcome to\nSEDS Ruhuna" data-subtitle="Students for the Exploration and Development of Space at University of Ruhuna.<br>Join us in unlocking the mysteries of the universe." style="background-image: url('images/slider/starship.avif');"></div>
+            <div class="slide" data-detail="Largest Student Society\nin UOR" data-subtitle="Largest student society in the University of Ruhuna<br>with 1000+ active members." style="background-image: url('images/slider/largest.jpg');"></div>
+            <div class="slide" data-detail="Best Emerging Chapter\nin Sri Lanka" data-subtitle="Awarded as the best emerging chapter of the year 2024 by SEDS Sri Lanka.<br>And also the largest chapter in SEDS Sri Lanka" style="background-image: url('images/slider/best.jpg');"></div>
+        </div>
+        <div class="hero-content">
+            <h1 id="hero-title" class="visually-hidden">Welcome to SEDS Ruhuna</h1>
+            <div class="hero-details" aria-live="polite">
+                <span class="detail"></span>
+            </div>
+            <p>Students for the Exploration and Development of Space at University of Ruhuna. Join us in unlocking the mysteries of the universe.</p>
+            <div class="hero-callout">
+                <span class="hero-callout-badge">Happening Now</span>
+                <p class="hero-callout-text">3 events · 2 competitions in progress</p>
+                <a class="hero-callout-cta" href="#ongoing">Explore Updates →</a>
+            </div>
+        </div>
+        <div class="hero-dots" aria-hidden="true"></div>
+    </section>
+
+    <section id="ongoing" class="ongoing-section">
+        <div class="container">
+            <div class="ongoing-header">
+                <span class="pill pill-live">Live Updates</span>
+                <h2>Ongoing Events &amp; Competitions</h2>
+                <p>Track the missions currently underway—join a meetup, support our teams, or cheer on competitors while they build space tech breakthroughs.</p>
+            </div>
+            <div class="ongoing-grid">
+                <div class="ongoing-column">
+                    <header class="ongoing-column-header">
+                        <h3>Ongoing Events</h3>
+                        <span>3 active</span>
+                    </header>
+                    <div class="ongoing-list">
+                        <article class="ongoing-card glass-sub">
+                            <div class="ongoing-card-cover">
+                                <img src="images/events/induction-meetup-2025.jpg" alt="Induction Meetup cover image">
+                            </div>
+                            <div class="ongoing-card-meta">
+                                <span class="ongoing-card-date">28 Oct 2025</span>
+                                <span class="ongoing-card-cat">Community</span>
+                            </div>
+                            <h4 class="ongoing-card-title">New Member Induction Meetup</h4>
+                            <p class="ongoing-card-summary">Welcoming more than 300 passionate undergraduates into the SEDS Ruhuna family with networking labs and division showcases.</p>
+                            <a href="#home" class="ongoing-card-link">View details →</a>
+                        </article>
+                        <article class="ongoing-card glass-sub">
+                            <div class="ongoing-card-cover">
+                                <img src="images/events/agm-2025.jpg" alt="Annual General Meeting cover image">
+                            </div>
+                            <div class="ongoing-card-meta">
+                                <span class="ongoing-card-date">02 Nov 2025</span>
+                                <span class="ongoing-card-cat">Leadership</span>
+                            </div>
+                            <h4 class="ongoing-card-title">Annual General Assembly</h4>
+                            <p class="ongoing-card-summary">Mission debriefs, strategic planning, and cross-division retrospectives that align the chapter for the next launch cycle.</p>
+                            <a href="#home" class="ongoing-card-link">View details →</a>
+                        </article>
+                        <article class="ongoing-card glass-sub">
+                            <div class="ongoing-card-cover">
+                                <img src="images/events/movie-festival-2025.jpg" alt="Cosmic Stories cover image">
+                            </div>
+                            <div class="ongoing-card-meta">
+                                <span class="ongoing-card-date">12 Nov 2025</span>
+                                <span class="ongoing-card-cat">Outreach</span>
+                            </div>
+                            <h4 class="ongoing-card-title">Cosmic Stories Film Festival</h4>
+                            <p class="ongoing-card-summary">A curated screening of space documentaries with panel discussions from researchers and alumni engineers.</p>
+                            <a href="#home" class="ongoing-card-link">View details →</a>
+                        </article>
+                    </div>
+                </div>
+                <div class="ongoing-column">
+                    <header class="ongoing-column-header">
+                        <h3>Ongoing Competitions</h3>
+                        <span>2 active</span>
+                    </header>
+                    <div class="ongoing-list">
+                        <article class="ongoing-card glass-sub">
+                            <div class="ongoing-card-cover">
+                                <img src="images/competitions/nyx.jpg" alt="CubeSat challenge cover image">
+                            </div>
+                            <div class="ongoing-card-meta">
+                                <span class="ongoing-card-date">15 Nov 2025</span>
+                                <span class="ongoing-card-cat">CubeSat</span>
+                            </div>
+                            <h4 class="ongoing-card-title">Sri Lanka CubeSat Challenge</h4>
+                            <p class="ongoing-card-summary">Our avionics team is prototyping a high-redundancy payload bus to compete for a national launch opportunity.</p>
+                            <a href="#home" class="ongoing-card-link">Cheer the team →</a>
+                        </article>
+                        <article class="ongoing-card glass-sub">
+                            <div class="ongoing-card-cover">
+                                <img src="images/events/adastra2.jpg" alt="Ad Astra rover challenge cover image">
+                            </div>
+                            <div class="ongoing-card-meta">
+                                <span class="ongoing-card-date">28 Nov 2025</span>
+                                <span class="ongoing-card-cat">Robotics</span>
+                            </div>
+                            <h4 class="ongoing-card-title">Ad Astra Rover Challenge Finals</h4>
+                            <p class="ongoing-card-summary">Team Astra is field-testing autonomous traversal algorithms and deployable instrument bays in the finals bracket.</p>
+                            <a href="#home" class="ongoing-card-link">Cheer the team →</a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="about-wrapper glass about-image-right" style="display:flex;align-items:center;gap:48px;padding:40px 32px 40px 32px;flex-wrap:wrap;">
+                <div class="about-text" style="flex:1 1 320px;min-width:260px;max-width:540px;display:flex;flex-direction:column;justify-content:center;">
+                    <h2>About Us</h2>
+                    <p style="line-height:1.7;font-weight:500;opacity:.96;">SEDS Ruhuna is a student-driven chapter dedicated to nurturing curiosity and practical innovation in space science and engineering at the University of Ruhuna. We design hands-on projects, run technical workshops, observation nights, and collaborative research initiatives that help undergraduates build real skills while contributing to the national and global space ecosystem.</p>
+                    <p style="margin-top:22px;opacity:.85;line-height:1.7;">Our community blends engineering, data science, astronomy, and outreach—creating an inclusive launchpad for future mission planners, researchers, and space technologists.</p>
+                </div>
+                <div class="about-image" style="flex:0 0 auto;display:flex;align-items:center;justify-content:center;">
+                    <img src="images/about/about.jpg" alt="SEDS Ruhuna members and activities" loading="lazy" style="display:block;border-radius:18px;box-shadow:0 4px 32px 0 rgba(0,0,0,0.10);max-width:400px;height:auto;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Ongoing Projects</h2>
+            <div class="project-slider" style="position:relative;overflow:hidden;max-width:900px;margin:0 auto;">
+                <div class="slider-track" style="display:flex;transition:transform 0.7s cubic-bezier(.77,0,.18,1);will-change:transform;">
+                    <div class="project-feature glass" style="min-width:100%;box-sizing:border-box;">
+                        <div class="image-pane">
+                            <img src="images/projects/balloon.jpg" alt="NovaCube satellite platform cover image">
+                        </div>
+                        <div class="content-pane">
+                            <span class="pill pill-cat">CubeSat</span>
+                            <h3 class="project-title">NovaCube Modular Payload Bus</h3>
+                            <p class="project-summary">Designing a reconfigurable CubeSat platform optimized for rapid payload swaps and on-board AI processing for Earth observation experiments.</p>
+                            <div class="tech-inline">
+                                <span class="chip">ESP32</span>
+                                <span class="chip">FreeRTOS</span>
+                                <span class="chip">S-band</span>
+                                <span class="chip">Edge ML</span>
+                            </div>
+                            <div class="primary-actions">
+                                <a href="#projects" class="cta learn-more-btn">Learn More →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-feature glass" style="min-width:100%;box-sizing:border-box;">
+                        <div class="image-pane">
+                            <img src="images/projects/rocket.jpg" alt="Lunar rover testing cover image">
+                        </div>
+                        <div class="content-pane">
+                            <span class="pill pill-cat">Robotics</span>
+                            <h3 class="project-title">Selene Terrain Response Rover</h3>
+                            <p class="project-summary">A semi-autonomous rover platform testing adaptive suspension and 3D terrain mapping to endure regolith-like obstacles and craters.</p>
+                            <div class="tech-inline">
+                                <span class="chip">ROS2</span>
+                                <span class="chip">LiDAR SLAM</span>
+                                <span class="chip">Custom Suspension</span>
+                            </div>
+                            <div class="primary-actions">
+                                <a href="#projects" class="cta learn-more-btn">Learn More →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-btn prev" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:2;background:linear-gradient(135deg,#1a1a2e 60%,#22223b 100%);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:2em;box-shadow:0 2px 8px 0 rgba(0,0,0,0.10);transition:background 0.2s;display:flex;align-items:center;justify-content:center;">&#x2039;</button>
+                <button class="slider-btn next" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;background:linear-gradient(135deg,#1a1a2e 60%,#22223b 100%);color:#fff;border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:2em;box-shadow:0 2px 8px 0 rgba(0,0,0,0.10);transition:background 0.2s;display:flex;align-items:center;justify-content:center;">&#x203a;</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="past-events">
+        <div class="container">
+            <h2>Past Events</h2>
+            <p style="max-width:760px;margin:0 auto 34px;">A look back at some of the stellar experiences we've hosted. Explore recaps, photos, and highlights from our signature events.</p>
+            <div class="events-grid past-events-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 28px;">
+                <a class="event-card glass" href="#past-events">
+                    <img src="images/events/ad-astra-1-2024.jpg" alt="Ad Astra rover challenge">
+                    <div class="event-card-body">
+                        <h3>Ad Astra Rover Challenge</h3>
+                        <p class="event-meta">July 2024 • Robotics</p>
+                        <p class="event-desc">Our rover division qualified for the national finals with an autonomous drilling rig and tele-op driving stack.</p>
+                        <span class="event-link-label">View Recap →</span>
+                    </div>
+                </a>
+                <a class="event-card glass" href="#past-events">
+                    <img src="images/events/induction.jpg" alt="New member on-boarding">
+                    <div class="event-card-body">
+                        <h3>Onboarding Bootcamp</h3>
+                        <p class="event-meta">March 2025 • Community</p>
+                        <p class="event-desc">A two-day microgravity of workshops covering mission design thinking, rapid prototyping, and team rituals.</p>
+                        <span class="event-link-label">View Recap →</span>
+                    </div>
+                </a>
+                <a class="event-card glass" href="#past-events">
+                    <img src="images/events/agm1.jpg" alt="Annual general meeting">
+                    <div class="event-card-body">
+                        <h3>Chapter AGM 2024</h3>
+                        <p class="event-meta">December 2024 • Leadership</p>
+                        <p class="event-desc">Strategic review, division awards, and a fresh roadmap for engineering, outreach, and research missions.</p>
+                        <span class="event-link-label">View Recap →</span>
+                    </div>
+                </a>
+                <a class="event-card glass" href="#past-events">
+                    <img src="images/events/ad-astra-2-2025.jpg" alt="Ad Astra 2025">
+                    <div class="event-card-body">
+                        <h3>Ad Astra 2025 Showcase</h3>
+                        <p class="event-meta">September 2025 • Robotics</p>
+                        <p class="event-desc">Demonstrated the newest rover upgrades and secured the highest innovation score among university teams.</p>
+                        <span class="event-link-label">View Recap →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog">
+        <div class="container">
+            <div class="articles-promo glass">
+                <div class="articles-promo-content">
+                    <h2 class="articles-promo-title">Explore Our Space &amp; Tech Articles</h2>
+                    <p class="articles-promo-text">Deep dives, mission analyses, tutorials, and student research spotlights crafted by the SEDS Ruhuna knowledge team. Expand your cosmic perspective with fresh weekly insights.</p>
+                    <ul class="articles-highlights">
+                        <li>Satellite &amp; mission engineering explainers</li>
+                        <li>Astronomy data processing tutorials</li>
+                        <li>CubeSat &amp; rocketry project diaries</li>
+                        <li>Local space ecosystem commentary</li>
+                    </ul>
+                    <a href="https://articles.sedsruhuna.org" target="_blank" class="cta articles-promo-btn" rel="noopener">Read Articles →</a>
+                </div>
+                <div class="articles-promo-visual">
+                    <div class="articles-image-stack">
+                        <figure class="ap-img ap-img-main">
+                            <img src="images/articles/a1.gif" alt="Article 1" loading="lazy">
+                        </figure>
+                        <figure class="ap-img ap-img-side ap-img-1">
+                            <img src="images/articles/a2.jpg" alt="Article 2" loading="lazy">
+                        </figure>
+                        <figure class="ap-img ap-img-side ap-img-2">
+                            <img src="images/articles/a3.gif" alt="Article 3" loading="lazy">
+                        </figure>
+                        <div class="ap-accent-orb" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <div class="container">
+            <div class="team-showcase-simple glass">
+                <div class="team-simple-text">
+                    <h2 class="team-title">Our Team</h2>
+                    <p class="team-text">SEDS Ruhuna is driven by a tightly coordinated Executive Committee and a network of passionate Divisional Heads who steward engineering, research, outreach, media, data, education and operations. Together they cultivate a culture of craftsmanship, curiosity and collaboration—empowering over a thousand members to build meaningful space science and technology impact.</p>
+                    <a href="https://nexus.sedsruhuna.org" class="cta team-cta" style="margin-top:10px;">Join The Chapter →</a>
+                </div>
+                <div class="team-simple-image">
+                    <figure class="team-single-figure">
+                        <img src="images/slider/largest.jpg" alt="SEDS Ruhuna team group" loading="lazy">
+                        <div class="team-image-accent" aria-hidden="true"></div>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="team-stats-band glass-sub" aria-label="Chapter statistics">
+                <div class="tsb-item">
+                    <span class="tsb-num">1000+</span>
+                    <span class="tsb-label">Active Members</span>
+                </div>
+                <div class="tsb-divider" aria-hidden="true"></div>
+                <div class="tsb-item">
+                    <span class="tsb-num">8</span>
+                    <span class="tsb-label">Faculties</span>
+                </div>
+                <div class="tsb-divider" aria-hidden="true"></div>
+                <div class="tsb-item">
+                    <span class="tsb-num">12</span>
+                    <span class="tsb-label">Divisions</span>
+                </div>
+                <div class="tsb-divider" aria-hidden="true"></div>
+                <div class="tsb-item">
+                    <span class="tsb-num">70</span>
+                    <span class="tsb-label">Divisional Members</span>
+                </div>
+            </div>
+
+            <div class="team-lists-wrapper">
+                <div class="team-block">
+                    <h3 class="team-block-title">Executive Committee</h3>
+                    <div class="people-grid">
+                        <div class="person-card glass-sub">
+                            <div class="person-photo">
+                                <img src="images/team/sudeera.png" alt="Sudeera Perera - President" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Sudeera Perera</span>
+                                <span class="person-role">President</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub">
+                            <div class="person-photo">
+                                <img src="images/team/janith.JPG" alt="Janith Rukshan - Vice President Memberships" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Janith Rukshan</span>
+                                <span class="person-role">VP - Memberships</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub">
+                            <div class="person-photo">
+                                <img src="images/team/pramesh.JPG" alt="Sadhanjana Silva - Vice President Public Relations" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Sadhanjana Silva</span>
+                                <span class="person-role">VP - Public Relations</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub">
+                            <div class="person-photo">
+                                <img src="images/team/sasini.JPG" alt="Sasini Perera - Secretary" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Sasini Perera</span>
+                                <span class="person-role">Secretary</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub">
+                            <div class="person-photo">
+                                <img src="images/team/savithi.JPG" alt="Savithi Wikramanayake - Vice Secretary" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Savithi Wikramanayake</span>
+                                <span class="person-role">Vice Secretary</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub">
+                            <div class="person-photo">
+                                <img src="images/team/akila.JPG" alt="Akila Nissanka - Treasurer" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Akila Nissanka</span>
+                                <span class="person-role">Treasurer</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub">
+                            <div class="person-photo">
+                                <img src="images/team/chanmini.JPG" alt="Chanmini Samaranayake - Advisor" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Chanmini Samaranayake</span>
+                                <span class="person-role">Advisor</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub">
+                            <div class="person-photo">
+                                <img src="images/team/kalhara.JPG" alt="Kavindu Kalhara - All Faculty Coordinator" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Kavindu Kalhara</span>
+                                <span class="person-role">All Faculty Coordinator</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-block" style="margin-top:60px;">
+                    <h3 class="team-block-title">Division Heads</h3>
+                    <div class="people-grid small" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px;justify-items:center;">
+                        <div class="person-card glass-sub" style="width:100%;max-width:260px;min-height:320px;padding:24px 12px 18px 12px;">
+                            <div class="person-photo small" style="margin-bottom:18px;">
+                                <img src="images/team/chamidu.png" alt="Chamidu Ravinath - Rocketry Division" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Chamidu Ravinath</span>
+                                <span class="person-role">Rocketry Division</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub" style="width:100%;max-width:260px;min-height:320px;padding:24px 12px 18px 12px;">
+                            <div class="person-photo small" style="margin-bottom:18px;">
+                                <img src="images/team/sasindu.JPG" alt="Sasindu Malshan - Observation &amp; Education" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Sasindu Malshan</span>
+                                <span class="person-role">Observation &amp; Education</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub" style="width:100%;max-width:260px;min-height:320px;padding:24px 12px 18px 12px;">
+                            <div class="person-photo small" style="margin-bottom:18px;">
+                                <img src="images/team/ashan.JPG" alt="Ashan De Mel - Media Division" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Ashan De Mel</span>
+                                <span class="person-role">Media Division</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub" style="width:100%;max-width:260px;min-height:320px;padding:24px 12px 18px 12px;">
+                            <div class="person-photo small" style="margin-bottom:18px;">
+                                <img src="images/team/charun.JPG" alt="Charun Silva - Rover &amp; Robotics" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Charun Silva</span>
+                                <span class="person-role">Rover &amp; Robotics</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub" style="width:100%;max-width:260px;min-height:320px;padding:24px 12px 18px 12px;">
+                            <div class="person-photo small" style="margin-bottom:18px;">
+                                <img src="images/team/sayuru.JPG" alt="Sayuru Priyanjana - IT Division" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Sayuru Priyanjana</span>
+                                <span class="person-role">IT Division</span>
+                            </div>
+                        </div>
+                        <div class="person-card glass-sub" style="width:100%;max-width:260px;min-height:320px;padding:24px 12px 18px 12px;">
+                            <div class="person-photo small" style="margin-bottom:18px;">
+                                <img src="images/team/dulan.JPG" alt="Dulan Fernando - Finance Division" onerror="this.src='images/placeholder.svg'">
+                            </div>
+                            <div class="person-meta">
+                                <span class="person-name">Dulan Fernando</span>
+                                <span class="person-role">Finance Division</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-shell glass">
+                <div class="contact-grid">
+                    <div class="contact-info-col">
+                        <h2 class="contact-heading">Contact Us</h2>
+                        <p class="contact-lead">Questions, collaborations or partnerships? Reach out. Our coordination team will get back to you swiftly.</p>
+                        <ul class="contact-highlights">
+                            <li><span class="ch-icon">✦</span> Academic collaborations &amp; workshops</li>
+                            <li><span class="ch-icon">✦</span> Project &amp; research partnerships</li>
+                            <li><span class="ch-icon">✦</span> Outreach &amp; media inquiries</li>
+                        </ul>
+                        <div class="social-icon-bar" aria-label="Social media links">
+                            <a href="https://www.facebook.com/sedsruhuna/" target="_blank" class="soc-icon" aria-label="Facebook" rel="noopener">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.2 21v-7.2h2.4l.4-2.8h-2.8V9.1c0-.8.2-1.3 1.3-1.3h1.5V5.2c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2H8.2v2.8h2.4V21h2.6Z"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/company/seds-ruhuna" target="_blank" class="soc-icon" aria-label="LinkedIn" rel="noopener">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0 0-5Zm.02 5.9H2.4V21h2.6V9.4ZM9 9.4H6.4V21H9v-5.9c0-1.6.3-3.1 2.3-3.1 2 0 2 1.8 2 3.2V21h2.6v-6.9c0-3.4-.7-6-4.4-6-1.8 0-3 1-3.5 2h-.1V9.4Z"/></svg>
+                            </a>
+                            <a href="https://www.instagram.com/sedsruhuna/" target="_blank" class="soc-icon" aria-label="Instagram" rel="noopener">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 1 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/><path fill="currentColor" d="M17.3 2H6.7A4.7 4.7 0 0 0 2 6.7v10.6A4.7 4.7 0 0 0 6.7 22h10.6a4.7 4.7 0 0 0 4.7-4.7V6.7A4.7 4.7 0 0 0 17.3 2Zm3 15.3a3 3 0 0 1-3 3H6.7a3 3 0 0 1-3-3V6.7a3 3 0 0 1 3-3h10.6a3 3 0 0 1 3 3v10.6Z"/><circle fill="currentColor" cx="17.5" cy="6.5" r="1.2"/></svg>
+                            </a>
+                            <a href="mailto:info@sedsruhuna.org" class="soc-icon" aria-label="Email">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18a2 2 0 0 1 2 2v1.2l-11 5.5L1 8.2V7a2 2 0 0 1 2-2Zm0 5.7 8.7 4.3c.2.1.4.1.6 0L21 10.7V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6.3Z"/></svg>
+                            </a>
+                            <a href="https://www.youtube.com/@sedsruhuna" target="_blank" class="soc-icon" aria-label="YouTube" rel="noopener">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a2.994 2.994 0 0 0-2.107-2.12C19.228 3.5 12 3.5 12 3.5s-7.228 0-9.391.566A2.994 2.994 0 0 0 .502 6.186C0 8.36 0 12 0 12s0 3.64.502 5.814a2.994 2.994 0 0 0 2.107 2.12C4.772 20.5 12 20.5 12 20.5s7.228 0 9.391-.566a2.994 2.994 0 0 0 2.107-2.12C24 15.64 24 12 24 12s0-3.64-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-form-col">
+                        <form class="contact-form-modern" method="post" action="#">
+                            <div class="field-group">
+                                <label class="floating">
+                                    <span>Name</span>
+                                    <input type="text" name="name" required>
+                                </label>
+                                <label class="floating">
+                                    <span>Email</span>
+                                    <input type="email" name="email" required>
+                                </label>
+                            </div>
+                            <label class="floating full">
+                                <span>Message</span>
+                                <textarea name="message" rows="5" required></textarea>
+                            </label>
+                            <button type="submit" class="cta submit-btn">Send Message →</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="contact-accent-orb" aria-hidden="true"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 SEDS Ruhuna. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
